@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Car {
+  id          String   @id @default(cuid())
+  externalId  String   @unique
+  url         String
+  make        String
+  makeJa      String?
+  model       String
+  modelJa     String?
+  year        Int?
+  price       Int?
+  priceCurrency String @default("JPY")
+  mileage     Int?
+  bodyType    String?
+  engineSize  String?
+  transmission String?
+  fuelType    String?
+  driveType   String?
+  color       String?
+  location    String?
+  imageUrl    String?
+  images      String[]
+  description String?
+  rawData     Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([make, model])
+  @@index([year])
+  @@index([price])
+  @@index([mileage])
+  @@index([make, year, price])
+  @@index([bodyType])
+  @@index([createdAt])
+}
